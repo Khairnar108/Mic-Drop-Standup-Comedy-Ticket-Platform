@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Book — {{ show['comedian'] }}{% endblock %}
+{% block content %}
+
+<div class="wrap">
+  <div class="section-label">
+    <h2>Book Your Seats</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="form-card">
+    <p style="color: var(--cream-dim); margin-top: 0;">
+      {{ show['comedian'] }} &middot; {{ show['show_date'] }}, {{ show['show_time'] }} &middot; {{ show['venue'] }}
+    </p>
+
+    <form method="POST">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" required placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="seats">Number of seats (max 8)</label>
+        <input type="number" id="seats" name="seats" min="1" max="8" value="1" required>
+      </div>
+      <button type="submit" class="btn btn-primary full">Confirm Booking &mdash; &#8377;{{ '%.0f'|format(show['price']) }}/seat</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

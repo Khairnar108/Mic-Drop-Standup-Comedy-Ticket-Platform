@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ show['comedian'] }} — Mic Drop{% endblock %}
+{% block content %}
+
+<div class="wrap">
+  <div class="detail-hero">
+    <div class="detail-card">
+      <span class="date-badge">{{ show['show_date'] }} &middot; {{ show['show_time'] }}</span>
+      <h1 class="display">{{ show['comedian'] }}</h1>
+      <div class="venue-line">{{ show['venue'] }}</div>
+      <p class="tagline">&ldquo;{{ show['tagline'] }}&rdquo;</p>
+
+      <div class="detail-stats">
+        <div class="stat">
+          <div class="label">Price</div>
+          <div class="value">&#8377;{{ '%.0f'|format(show['price']) }}</div>
+        </div>
+        <div class="stat">
+          <div class="label">Seats Left</div>
+          <div class="value">{{ show['seats_left'] }} / {{ show['total_seats'] }}</div>
+        </div>
+        <div class="stat">
+          <div class="label">Doors</div>
+          <div class="value">{{ show['show_time'] }}</div>
+        </div>
+      </div>
+
+      {% if show['seats_left'] > 0 %}
+        <a class="btn btn-primary" href="{{ url_for('book_show', show_id=show['id']) }}">Book Seats</a>
+      {% else %}
+        <span class="btn btn-ghost" style="opacity: 0.5; cursor: not-allowed;">Sold Out</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

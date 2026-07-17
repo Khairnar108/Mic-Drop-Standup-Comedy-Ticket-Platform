@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed — Mic Drop{% endblock %}
+{% block content %}
+
+<div class="wrap">
+  <div class="section-label" style="justify-content: center;">
+    <h2>You're In! &#127881;</h2>
+  </div>
+  <p class="confirm-note">A copy of this ticket has (theoretically) been emailed to {{ booking['email'] }}. Show this code at the door.</p>
+
+  <div class="ticket">
+    <div class="ticket-main">
+      <div class="eyebrow-small">Admit {{ booking['seats'] }}</div>
+      <h2>{{ booking['comedian'] }}</h2>
+      <div class="ticket-row"><span class="k">Venue</span><span>{{ booking['venue'] }}</span></div>
+      <div class="ticket-row"><span class="k">Date</span><span>{{ booking['show_date'] }}</span></div>
+      <div class="ticket-row"><span class="k">Time</span><span>{{ booking['show_time'] }}</span></div>
+      <div class="ticket-row"><span class="k">Guest</span><span>{{ booking['name'] }}</span></div>
+      <div class="ticket-row"><span class="k">Total Paid</span><span>&#8377;{{ '%.0f'|format(booking['price'] * booking['seats']) }}</span></div>
+    </div>
+    <div class="ticket-stub">
+      <span class="admit">Booking ID</span>
+      <span class="code">{{ booking['id'] }}</span>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-bottom: 60px;">
+    <a href="{{ url_for('home') }}" class="btn btn-ghost">Back to Shows</a>
+  </div>
+</div>
+
+{% endblock %}

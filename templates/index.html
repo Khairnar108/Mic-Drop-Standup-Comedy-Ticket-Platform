@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Doors Open Nightly</div>
+    <h1>The mic is <span>hot.</span><br>The seats are <span>real.</span></h1>
+    <p class="sub">Book tickets to the standup shows worth leaving the couch for. No printouts, no drama — just a code at the door.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="section-label">
+    <h2>Upcoming Shows</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="show-grid">
+    {% for show in shows %}
+    <a class="show-card" href="{{ url_for('show_detail', show_id=show['id']) }}">
+      <div class="spot"></div>
+      <span class="date-badge">{{ show['show_date'] }}</span>
+      <h3>{{ show['comedian'] }}</h3>
+      <div class="venue">{{ show['venue'] }}</div>
+      <div class="tagline">&ldquo;{{ show['tagline'] }}&rdquo;</div>
+      <div class="meta-row">
+        <span class="price">&#8377;{{ '%.0f'|format(show['price']) }}</span>
+        <span class="seats-left {% if show['seats_left'] < 15 %}low{% endif %}">
+          {% if show['seats_left'] > 0 %}{{ show['seats_left'] }} seats left{% else %}Sold out{% endif %}
+        </span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

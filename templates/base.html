@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Mic Drop — Standup Comedy Tickets{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="{{ url_for('home') }}" class="logo">MIC<span class="dot">.</span>DROP</a>
+      <div class="tagline-small">Live Comedy, Real Seats</div>
+    </div>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="wrap" style="padding-top: 30px;">
+          {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      &copy; {{ 2026 }} Mic Drop &mdash; a demo ticketing platform built with Flask.
+    </div>
+  </footer>
+
+</body>
+</html>

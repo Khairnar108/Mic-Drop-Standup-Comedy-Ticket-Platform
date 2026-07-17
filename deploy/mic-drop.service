@@ -1,0 +1,14 @@
+[Unit]
+Description=Mic Drop Flask App (gunicorn)
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/standup-tickets
+Environment="SECRET_KEY=change-this-in-production"
+ExecStart=/home/ec2-user/standup-tickets/venv/bin/gunicorn --workers 3 --bind 0.0.0.0:8000 app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
