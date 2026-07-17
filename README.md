@@ -187,3 +187,22 @@ instances. To fix it properly:
 
 That's the only structural change needed — the Flask routes, templates, and
 AWS setup (ALB + ASG + security groups) all stay exactly the same.
+
+
+<img width="1365" height="767" alt="Screenshot 2026-07-17 021453" src="https://github.com/user-attachments/assets/ca6b8e9e-e9bd-4dd7-828e-17c80647f151" />
+<br>
+<img width="1365" height="762" alt="Screenshot 2026-07-17 021506" src="https://github.com/user-attachments/assets/66e7b816-ea0f-4636-99c2-945faf067283" />
+<br>
+<img width="1365" height="767" alt="Screenshot 2026-07-17 021519" src="https://github.com/user-attachments/assets/c4c0f7e2-879a-4b93-913f-bca75b85f940" />
+<br>
+<img width="1363" height="767" alt="Screenshot 2026-07-17 021536" src="https://github.com/user-attachments/assets/0abebcf1-49e7-4b61-9ced-53ca7672c056" />
+<br>
+<img width="1365" height="758" alt="Screenshot 2026-07-17 021555" src="https://github.com/user-attachments/assets/31b79079-1bab-4966-891b-791d76d77b40" />
+<br>
+<img width="1365" height="767" alt="Screenshot 2026-07-17 022453" src="https://github.com/user-attachments/assets/81798cf9-2c89-4ad6-a73a-b0a5942c67a1" />
+<br>
+<img width="1363" height="767" alt="Screenshot 2026-07-17 022522" src="https://github.com/user-attachments/assets/eda4bb9c-b380-4f2c-8e20-8491de9093b1" />
+<br>
+<img width="1365" height="767" alt="Screenshot 2026-07-17 022555" src="https://github.com/user-attachments/assets/0ebc443c-a84c-4bcb-973d-2ad6c1678a53" />
+<br>
+<img width="1365" height="767" alt="Screenshot 2026-07-17 021708" src="https://github.com/user-attachments/assets/e886562a-fbd0-41ae-949c-f62a33d5dad9" />
